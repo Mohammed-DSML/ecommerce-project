@@ -1,4 +1,6 @@
-
+# Local databases
+*.duckdb
+*.db
 __pycache__/
 *.pyc
 data/*.csv
