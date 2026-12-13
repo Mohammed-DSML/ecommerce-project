@@ -1,11 +1,7 @@
 
-
-
 from pathlib import Path 
 from week1_2_cleaning import clean_orders
-# loading dataset
-
-# merging five table into one table 
+ 
 
 def merge_tables(f_table,s_table,common_column,direction,relationship):
 	'''create a merging talbe '''
@@ -28,6 +24,17 @@ def fill_missing_product_category(data,col,imputation):
 	data=data.copy()
 	data[col]=data[col].fillna(imputation)
 	return data
+# we have only positive values or equal to zero
+def equal_or_greater_than_zero(data,col):
+	data=data.copy()
+	data=data[data[col]>=0]
+	return data
+
+def no_duplicates(data,col1,col2):
+	data=data.copy()
+	mask= ~ data.duplicated(subset=[col1,col2])
+	unique_data=data.loc[mask]
+	return unique_data
 
 if __name__=='__main__':
 
@@ -92,8 +99,14 @@ if __name__=='__main__':
 	assert master_table['main_product_category_name'].isnull().sum()==0,"they don't allow for empty values"
 
 	# 5- save master_table in csv format
+	
+	master_table=equal_or_greater_than_zero(master_table,'total_payment')
+	master_table=no_duplicates(master_table,'order_id','customer_id')
 	master_table.to_csv(Path('data')/'master_table.csv',index=False)
 	master_table.info()
+
+	
+
 
 	
 
