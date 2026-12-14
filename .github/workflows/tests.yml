@@ -17,8 +17,6 @@ jobs:
 
       - name: Install dependencies
         run: pip install pandas duckdb pytest
-          
-          
 
       - name: Run tests
         run: python -m pytest -v
