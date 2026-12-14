@@ -1,5 +1,5 @@
 # Olist E-Commerce Delivery Time Prediction
-
+![tests](https://github.com/Mohammed-DSML/ecommerce-project/actions/workflows/tests.yml/badge.svg)
 ## What This Project Does
 
 Predicts delivery time (in days) for orders placed on the Brazilian Olist e-commerce platform, using order details, customer location, product category, and payment information.
